@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AL HUDA MADRASA - Photo Campaign</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            text-align: center; 
+            background-color: #f0f4f8; 
+            padding: 20px; 
+            margin: 0; 
+        }
+        .main-container { 
+            max-width: 450px; 
+            margin: auto; 
+            background: #ffffff; 
+            padding: 25px; 
+            border-radius: 25px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+        }
+        h1 { color: #1b5e20; font-size: 24px; margin-bottom: 5px; }
+        p { color: #555; margin-bottom: 20px; font-size: 14px; }
+        canvas { 
+            width: 100%; 
+            border-radius: 15px; 
+            background: #fafafa; 
+            border: 1px solid #ddd; 
+        }
+        .button-group { margin-top: 25px; }
+        .upload-label { 
+            background: #1b5e20; 
+            color: white; 
+            padding: 15px 30px; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            display: inline-block; 
+            font-weight: bold; 
+            transition: 0.3s;
+            width: 80%;
+        }
+        .upload-label:hover { background: #2e7d32; }
+        .download-btn { 
+            background: #d32f2f; 
+            color: white; 
+            padding: 15px 30px; 
+            border-radius: 12px; 
+            border: none; 
+            cursor: pointer; 
+            width: 95%; 
+            font-weight: bold; 
+            margin-top: 15px; 
+            display: none; 
+            font-size: 16px;
+        }
+        input[type="file"] { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <h1>AL HUDA SECONDARY MADRASA</h1>
+    <p>Social Media Campaign - 2026</p>
+    
+    <canvas id="posterCanvas" width="1080" height="1527"></canvas>
+    
+    <div class="button-group">
+        <label for="imageLoader" class="upload-label">
+            CHOOSE YOUR PHOTO
+        </label>
+        <input type="file" id="imageLoader" accept="image/*">
+        
+        <button id="downloadBtn" class="download-btn" onclick="downloadImage()">
+            DOWNLOAD POSTER
+        </button>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('posterCanvas');
+    const ctx = canvas.getContext('2d');
+    const frame = new Image();
+    
+    // Using the Direct Link for your design
+    frame.crossOrigin = "anonymous";
+    frame.src = 'https://i.ibb.co/XrnM3h0z/Green-White-Islamic-Modern-Illustrative-Blank-Page-Border-A4-Document-removebg-preview.png'; 
+
+    frame.onload = () => {
+        // Initial Draw: White Background + Frame
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(frame, 0, 0);
+    };
+
+    document.getElementById('imageLoader').onchange = function(e) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            const img = new Image();
+            img.onload = function() {
+                // Clear and Redraw
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Drawing the user photo inside the black box area
+                // Coordinates adjusted for your specific design
+                ctx.drawImage(img, 255, 355, 570, 765); 
+                
+                // Draw frame on top of the photo
+                ctx.drawImage(frame, 0, 0);
+                
+                // Show download button
+                document.getElementById('downloadBtn').style.display = 'block';
+            }
+            img.src = event.target.result;
+        }
+        reader.readAsDataURL(e.target.files[0]);
+    };
+
+    function downloadImage() {
+        const link = document.createElement('a');
+        link.download = 'Al-Huda-Campaign-Poster.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+    }
+</script>
+
+</body>
+</html>
